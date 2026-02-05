@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Pour Laure ❤️</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+
+  <audio id="romanticTrack" src="ta-musique-douce.mp3" preload="auto"></audio>
+
+  <style>
+    body {
+      overflow: hidden;
+      background: radial-gradient(circle at top left,
+        #ff93c4, #ff6fae, #f67faf, #d25fab);
+    }
+
+    /* cœurs qui tombent */
+    .falling-heart {
+      position: absolute;
+      font-size: 22px;
+      animation: floatUp 12s linear infinite;
+      pointer-events: none;
+      opacity: 0;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(100vh) scale(0.6); opacity: 0; }
+      20% { opacity: 1; }
+      100% { transform: translateY(-100px) scale(1.2); opacity: 0; }
+    }
+
+    /* apparition au clic */
+    .sparkleHeart {
+      position: absolute;
+      pointer-events: none;
+      animation: sparkle 0.8s ease-out forwards;
+    }
+    @keyframes sparkle {
+      0% { opacity: 1; transform: scale(0.2); }
+      100% { opacity: 0; transform: scale(1.4); }
+    }
+
+    button.run-away {
+      position: relative;
+      transition: transform 0.35s ease, background 0.3s ease;
+    }
+  </style>
+</head>
+
+<body class="min-h-screen flex items-center justify-center font-sans">
+
+<!-- MESSAGE -->
+<div id="step1"
+     class="bg-white/70 backdrop-blur-md border border-pink-300 rounded-3xl p-10 text-center shadow-xl max-w-3xl text-gray-900">
+  <h1 class="text-5xl font-bold text-pink-600 mb-4">🌹 Saint-Valentin</h1>
+  <p class="font-serif italic mb-8 text-xl text-rose-600">Pour ma Laure adorée 💕</p>
+
+  <div class="space-y-4 text-lg">
+    <p>Mon amour,</p>
+    <p>Pendant 5 ans, je me suis demandé si j'allais encore pouvoir aimer quelqu'un... Et puis tu es arrivée. Tu es la réponse à cette question que je n'osais plus me poser.</p>
+    <p>Je sais que j'ai encore beaucoup à faire, beaucoup à apprendre, beaucoup à donner. Mais je veux que tu saches que je suis prêt à aller à ton rythme, à construire avec toi, jour après jour, notre histoire.</p>
+    <p>Tu illumines mes journées d'une lumière que je croyais éteinte. Chaque instant à tes côtés est un cadeau précieux. Tu es ma douceur, mon sourire, mon refuge. Avec toi, j'ai retrouvé la beauté de l'amour véritable.</p>
+    <p>Merci d'être toi, simplement toi. Merci d'être entrée dans ma vie.</p>
+  </div>
+
+  <button onclick="showQuestion()"
+          class="mt-8 px-14 py-4 bg-gradient-to-r from-pink-400 to-red-500
+                 text-white font-semibold rounded-full hover:scale-105 transition">
+    Suivant ❤️
+  </button>
+</div>
+
+<!-- QUESTION -->
+<div id="question"
+     class="hidden fixed inset-0 bg-black/80 flex items-center justify-center">
+  <div class="bg-white/25 backdrop-blur-lg border border-white/40 rounded-3xl p-10 text-center shadow-lg">
+    <p class="text-3xl font-semibold text-pink-500 mb-6">Veux-tu être <b>ma Valentine&nbsp;? 💕</b></p>
+
+    <div class="flex justify-center gap-8">
+      <button onclick="celebrate()"
+              class="px-16 py-4 bg-gradient-to-r from-red-500 to-pink-400 text-white font-bold rounded-full hover:scale-110 transition">
+        OUI 💕
+      </button>
+
+      <button id="noBtn"
+              class="run-away px-10 py-3 bg-gray-300 text-gray-900 font-semibold rounded-full"
+              onmouseover="escapeBtn()">
+        Non 😐
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- CELEBRATION -->
+<div id="celebration"
+     class="hidden fixed inset-0 bg-black/90 flex flex-col items-center justify-center space-y-6 text-center">
+  <div class="text-8xl animate-bounce">🎉</div>
+  <h2 class="text-4xl text-pink-400 font-bold"> Genre tu voulais appuyer sur le bouton non!</h2>
+  <h2 class="text-4xl text-pink-400 font-bold">
+    Merci b! Je suis si heureux !</h2>
+  <p class="text-xl text-white">Tu rends ma vie magique ✨</p>
+</div>
+
+<script>
+  // coeurs qui tombent
+  function spawnHeart() {
+    const heart = document.createElement('div');
+    heart.className = 'falling-heart';
+    heart.textContent = ['💗','💖','💕','❤️'][Math.floor(Math.random()*4)];
+    heart.style.left = Math.random()*100 + 'vw';
+    heart.style.animationDuration = (8+Math.random()*6)+'s';
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 13000);
+  }
+  setInterval(spawnHeart, 350);
+
+  function showQuestion() {
+    document.getElementById('step1').classList.add('hidden');
+    document.getElementById('question').classList.remove('hidden');
+  }
+
+  function escapeBtn() {
+    const btn = document.getElementById('noBtn');
+    const x = Math.random()*300 - 150;
+    const y = Math.random()*200 - 100;
+    btn.style.transform = `translate(${x}px,${y}px)`;
+  }
+
+  function celebrate() {
+    document.getElementById('question').classList.add('hidden');
+
+    // jouer musique douce
+    document.getElementById('romanticTrack').play();
+
+    // confettis spectaculaires
+    confetti({
+      particleCount: 350,
+      spread: 160,
+      origin: { y: 0.6 }
+    });
+
+    document.getElementById('celebration').classList.remove('hidden');
+  }
+
+  // hearts trail under cursor
+  document.addEventListener('pointermove', e => {
+    const sparkle = document.createElement('div');
+    sparkle.className = 'sparkleHeart';
+    sparkle.textContent = '💞';
+    sparkle.style.left = e.clientX+'px';
+    sparkle.style.top = e.clientY+'px';
+    document.body.appendChild(sparkle);
+    setTimeout(() => sparkle.remove(), 800);
+  });
+</script>
